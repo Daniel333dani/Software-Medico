@@ -1,0 +1,25 @@
+===========================================================
+LICENCIA DE USO COMERCIAL - SISTEMA DENTAL 
+===========================================================
+Copyright (c) 2026 Daniel Olivares Perez - TISolucions
+Todos los derechos reservados.
+
+1. CONCESIÓN DE LICENCIA: TISolucions otorga al usuario una 
+licencia de uso para gestionar expedientes clínicos dentales.
+
+2. RESTRICCIONES: 
+- No se permite la redistribución o venta de este código fuente.
+- No se permite la ingeniería inversa del ejecutable.
+- Prohibida la eliminación de los créditos del autor.
+
+3. PROPIEDAD: El software es propiedad intelectual de 
+Daniel Olivares Perez. El uso del software no transfiere 
+la propiedad del mismo.
+
+4. SIN GARANTÍA: El software se entrega "como está". El autor 
+no se hace responsable por pérdida de datos. Se recomienda 
+el uso de la función de Backup incluida.
+
+5. TÉRMINOS ADICIONALES
+El uso de este software implica la aceptación total de estos términos.
+===========================================================

@@ -1,0 +1,131 @@
+def export_appointments_excel(self):
+        """Exportar citas a Excel (requiere openpyxl)"""
+        
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.info(f"Exportando...")
+        
+        try:
+            # Verificar si openpyxl está instalado
+            import importlib
+            openpyxl_spec = importlib.util.find_spec("openpyxl")
+            if openpyxl_spec is None:
+                raise ImportError("openpyxl no está instalado")
+        
+            from openpyxl import Workbook
+            from openpyxl.styles import Font, Alignment
+        
+            cursor = self.conn.cursor()
+            cursor.execute("""
+                SELECT c.id, p.nombre || ' ' || p.apellido as paciente,
+                       c.fecha, c.hora, c.tipo_cita, c.dentista, c.estado,
+                       c.procedimiento, c.notas
+                FROM citas c
+                LEFT JOIN pacientes p ON c.paciente_id = p.id
+                ORDER BY c.fecha, c.hora
+            """)
+        
+            citas = cursor.fetchall()
+        
+            if not citas:
+                messagebox.showwarning("Sin datos", "No hay citas para exportar")
+                return
+        
+            # Crear libro de Excel
+            wb = Workbook()
+            ws = wb.active
+            ws.title = "Citas"
+        
+            # Encabezados
+            headers = ['ID', 'Paciente', 'Fecha', 'Hora', 'Tipo', 'Dentista', 
+                        'Estado', 'Procedimiento', 'Notas']
+        
+            for col, header in enumerate(headers, 1):
+                cell = ws.cell(row=1, column=col, value=header)
+                cell.font = Font(bold=True)
+                cell.alignment = Alignment(horizontal='center')
+        
+            # Datos
+            for row_idx, cita in enumerate(citas, 2):
+                for col_idx, value in enumerate(cita, 1):
+                    ws.cell(row=row_idx, column=col_idx, value=value)
+        
+            # Ajustar anchos de columna
+            for column in ws.columns:
+                max_length = 0
+                column_letter = column[0].column_letter
+                for cell in column:
+                    try:
+                        if len(str(cell.value)) > max_length:
+                            max_length = len(str(cell.value))
+                    except:
+                        pass
+                adjusted_width = min(max_length + 2, 50)
+                ws.column_dimensions[column_letter].width = adjusted_width
+        
+            export_dir = "exports"
+            if not os.path.exists(export_dir):
+                os.makedirs(export_dir)
+            
+            # Guardar
+            export_dir = "exports"
+            os.makedirs(export_dir, exist_ok=True)
+        
+            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"{export_dir}/citas_{timestamp}.xlsx"
+            wb.save(filename)
+        
+                
+            # Crear ventana personalizada con 3 opciones
+            from tkinter import Toplevel, Button, Label
+        
+            msg_window = Toplevel(self.root)
+            msg_window.title("✅ Excel Exportado")
+            msg_window.geometry("500x250")
+            msg_window.transient(self.root)
+        
+            Label(msg_window, text="📊 Archivo exportado exitosamente", 
+                    font=("Arial", 12, "bold")).pack(pady=10)
+        
+            Label(msg_window, text=f"Ubicación:\n{filename}", 
+                    wraplength=450).pack(pady=10)
+        
+            # Frame para botones
+            btn_frame = ttk.Frame(msg_window)
+            btn_frame.pack(pady=20)
+        
+            def abrir_excel():
+                self.abrir_archivo(filename)
+                msg_window.destroy()
+        
+            def abrir_carpeta():
+                # Abrir la carpeta contenedora
+                import subprocess
+                folder = os.path.dirname(os.path.abspath(filename))
+                if platform.system() == "Windows":
+                    subprocess.run(f'explorer "{folder}"')
+                elif platform.system() == "Darwin":
+                    subprocess.run(["open", folder])
+                else:
+                    subprocess.run(["xdg-open", folder])
+                msg_window.destroy()
+        
+            def solo_cerrar():
+                msg_window.destroy()
+        
+            Button(btn_frame, text="📖 Abrir Excel", command=abrir_excel, 
+                    width=15).pack(side=tk.LEFT, padx=5)
+            Button(btn_frame, text="📂 Abrir Carpeta", command=abrir_carpeta,
+                    width=15).pack(side=tk.LEFT, padx=5)
+            Button(btn_frame, text="✖️ Cerrar", command=solo_cerrar,
+                    width=15).pack(side=tk.LEFT, padx=5)
+    
+        except ImportError as e:
+            messagebox.showerror(
+                "Error de Dependencia", 
+                "Para exportar a Excel necesitas instalar openpyxl:\n\n"
+                "pip install openpyxl\n\n"
+                f"Error: {str(e)}"
+            )
+        except Exception as e:
+            messagebox.showerror("Error", f"No se pudo exportar a Excel:\n{str(e)}")
