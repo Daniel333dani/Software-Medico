@@ -54,7 +54,7 @@ Installing
 
 Clona o descarga este repositorio en tu equipo:
 
-git clone https://github.com/tu-usuario/tu-repositorio.git
+git clone https://github.com/Daniel333dani/Software-Medico.git
 cd https://github.com/Daniel333dani/Software-Medico
 
 

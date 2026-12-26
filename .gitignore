@@ -1,0 +1,110 @@
+# ==========================================
+# Python & caché de compilación
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.Python
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Entornos virtuales
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Bases de datos SQLite y respaldos locales
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
+*.bak
+backups/
+respaldos/
+dumps/
+
+# Si quieres subir una BD vacía o con datos ficticios de ejemplo, descomenta:
+# !data/demo.db
+
+# ==========================================
+# Ejecutables y empaquetado (PyInstaller / cx_Freeze / Nuitka)
+# ==========================================
+build/
+dist/
+*.exe
+*.spec
+*.app
+*.dmg
+*.msi
+*.manifest
+*.out
+*.build/
+*.dist/
+*.onefile-build/
+
+# ==========================================
+# Variables de entorno y credenciales
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets.json
+credentials.json
+
+# ==========================================
+# Logs, exportaciones y archivos temporales
+# ==========================================
+logs/
+*.log
+exports/
+reportes/
+temp/
+tmp/
+*.tmp
+# Evita subir PDFs o Excel generados con datos de prueba/pacientes
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# ==========================================
+# IDEs y editores
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Sistema operativo (Windows / macOS / Linux)
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
